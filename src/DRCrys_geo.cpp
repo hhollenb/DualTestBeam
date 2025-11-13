@@ -122,6 +122,12 @@ static Ref_t create_detector(Detector& description, xml_h e, SensitiveDetector s
   }
   std::cout<<" done"<<std::endl;
 
+  std::cout << "Looking for optical surface /world/" << det_name << "#mirrorSurface\n"
+	  << "    isValid: " << cryS.isValid() << "\n"
+	  << "    name: " << cryS.name() << "\n";
+  cryS.access()->Print();
+  cryS.access()->GetProperty("REFLECTIVITY")->Print();
+
   // Loop over the sets of layer elements in the detector.
 
   std::cout<<" starting to build layers "<<std::endl;
@@ -239,11 +245,23 @@ static Ref_t create_detector(Detector& description, xml_h e, SensitiveDetector s
 
 	if(skintype>0) {
 	  skinnumber+=1;
-	  DetElement    imconfused ("skin", skinnumber);
+	  // DetElement    imconfused ("skin", skinnumber);
 	  string aanam = _toString(skinnumber,"yuck%d");
-	  SkinSurface haha = SkinSurface(description, imconfused, aanam, cryS, s_vol);
+	  std::cout << "   detelement valid: " << sdet.isValid() << "\n"
+		    << "   vol valid: " << s_vol.isValid() << "\n"
+		    << "   surface valid: " << cryS.isValid() << "\n";
+	  SkinSurface haha = SkinSurface(description, sdet, aanam, cryS, s_vol);
 	  haha.isValid();
 	  std::cout<<"adding skin surface!!!!"<<std::endl;
+	  if (haha.isValid())
+	  {
+		  std::cout << "Failed to add valid skin surface...\n";
+	  }
+
+	  std::cout << "Looking for skin surface with name: " << sdet.path() << "#" << aanam << "\n";
+	  auto check_surface = surfMgr.skinSurface(sdet, aanam);
+	  std::cout << "Found " << check_surface.name() << ": is_valid = " << check_surface.isValid() << "\n";
+	  check_surface.access()->Print();
 	}
 
 	// Slice placement.

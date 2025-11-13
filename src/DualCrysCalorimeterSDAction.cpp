@@ -23,6 +23,9 @@
 #include "DD4hep/InstanceCount.h"
 #include "DDG4/Geant4Random.h"
 #include <G4Event.hh>
+#include <G4LogicalSurface.hh>
+#include <G4OpticalSurface.hh>
+#include <G4LogicalSkinSurface.hh>
 using namespace std;
 
 
@@ -393,6 +396,49 @@ namespace dd4hep {
 	  std::cout<<"     photon wavelength is "<<fromEvToNm(track->GetTotalEnergy()/eV)<<std::endl;
 	  std::cout<<"     number of cherenkov is  is "<<hit->ncerenkov<<std::endl;
 	  std::cout<<"     number of scintillation is  is "<<hit->nscintillator<<std::endl;
+
+	  G4LogicalSurface* surface = G4LogicalSkinSurface::GetSurface(thePrePV->GetLogicalVolume());
+	  if (surface)
+	  {
+		  std::cout << "    Logical surface name: " << surface->GetName() << "\n";
+		  G4OpticalSurface* opticalSurface = dynamic_cast<G4OpticalSurface*>(surface->GetSurfaceProperty());
+		  if (opticalSurface)
+		  {
+			  opticalSurface->DumpInfo();
+			  if (auto mpt = opticalSurface->GetMaterialPropertiesTable())
+			  {
+				  mpt->DumpTable();
+
+				  if (G4MaterialPropertyVector* pp = mpt->GetProperty(kREFLECTIVITY))
+				  {
+					  G4DynamicParticle const* particle = track->GetDynamicParticle();
+					  auto momentum = particle->GetTotalMomentum();
+					  size_t idx_reflect = 0;
+					  std::cout << "    Reflectivity at momentum " << momentum << ": " << (pp->Value(momentum, idx_reflect)) << "\n";
+
+					  // std::cout << "    Process defined pre step: " << thePrePoint->GetProcessDefinedStep()->GetProcessName() << "\n";
+					  std::cout << "    Process defined post step: " << thePostPoint->GetProcessDefinedStep()->GetProcessName() << "\n";
+					  std::cout << "    Step status: " << thePostPoint->GetStepStatus() << "\n";
+				  }
+				  else
+				  {
+					  std::cout << "    No reflectivity vector...\n";
+				  }
+			  }
+			  else
+			  {
+				  std::cout << "    No MPT...\n";
+			  }
+		  }
+		  else
+		  {
+			  std::cout << "    No optical surface...\n";
+		  }
+	  }
+	  else
+	  {
+		  std::cout << "    No logical skin surface in pre-volume...\n";
+	  }
 	}
 
 

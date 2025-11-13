@@ -495,12 +495,14 @@ def setupCerenkovScint(kernel):
 #     cerenkov.TrackSecondariesFirst = True
 #     cerenkov.enableUI()
 #     seq.adopt(cerenkov)
-
-     ph = PhysicsList(kernel, 'Geant4OpticalPhotonPhysics/OpticalGammaPhys')
+     print("Adding optical photon physics...")
+     ph = PhysicsList(kernel, 'DebugOpticalPhysics/OpticalGammaPhys')
      ph.addParticleConstructor('G4OpticalPhoton')
      ph.VerboseLevel = 0
+     ph.BoundaryInvokeSD = True
      ph.enableUI()
      seq.adopt(ph)
+     print("Done adding optical photon physics!")
 
      return None
 SIM.physics.setupUserPhysics(setupCerenkovScint)

@@ -54,7 +54,23 @@
      4.002*eV 1.43
      4.136*eV 1.43
      6.0*eV 1.43
-    "/>    
+	    "/>    
+
+    <matrix name="REFL_MIRRORSURF" coldim="2" values="
+	    1.1*eV 1.0
+	    2.0*eV 1.0
+	    3.0*eV 1.0
+	    5.0*eV 1.0
+	    6.0*eV 1.0
+	    "/>
+
+    <matrix name="EFF_MIRRORSURF" coldim="2" values="
+	    1.1*eV 0.0
+	    2.0*eV 0.0
+	    3.0*eV 0.0
+	    5.0*eV 0.0
+	    6.0*eV 0.0
+	    "/>
 
     <matrix name="RINDEX__ResWin" coldim="2" values="  
     1.1*eV 1.54
@@ -819,7 +835,9 @@
 
 
   <surfaces>
-    <opticalsurface name="/world/DRCrystal#mirrorSurface" finish="polished" model="unified" type="PolishedBackPainted">
+	  <opticalsurface name="/world/DRCrystal#mirrorSurface" finish="polished" model="glisur" type="dielectric_metal" value="1.0">
+		  <property name="REFLECTIVITY" ref="REFL_MIRRORSURF"/>
+		  <property name="EFFICIENCY" ref="EFF_MIRRORSURF"/>
     </opticalsurface>
     <opticalsurface name="/world/DRCrystal#tyvekSurface" finish="etchedtyvekair" model="LUT" type="dielectric_LUT" value="1.0">
     </opticalsurface>
