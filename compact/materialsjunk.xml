@@ -57,11 +57,11 @@
 	    "/>    
 
     <matrix name="REFL_MIRRORSURF" coldim="2" values="
-	    1.1*eV 1.0
-	    2.0*eV 1.0
-	    3.0*eV 1.0
-	    5.0*eV 1.0
-	    6.0*eV 1.0
+	    1.1*eV 0.0
+	    2.0*eV 0.0
+	    3.0*eV 0.0
+	    5.0*eV 0.0
+	    6.0*eV 0.0
 	    "/>
 
     <matrix name="EFF_MIRRORSURF" coldim="2" values="
